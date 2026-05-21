@@ -1,0 +1,18 @@
+
+> example@0.1.0 tauri
+> tauri dev
+
+     Running BeforeDevCommand (`npm run dev`)
+
+> example@0.1.0 dev
+> vite
+
+
+  VITE v7.3.1  ready in 656 ms
+
+  ➜  Local:   http://localhost:1420/
+  ➜  Network: http://10.244.142.139:1420/
+     Running DevCommand (`cargo  run --no-default-features --color always --`)
+        Info Watching /mnt/hdd/002-Notas-estudiantes/example/src-tauri for changes...
+[1m[92m   Compiling[0m example v0.1.0 (/mnt/hdd/002-Notas-estudiantes/example/src-tauri)
+[1m[96m    Building[0m [=======================> ] 739/741: example                     

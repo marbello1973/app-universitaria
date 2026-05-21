@@ -1,0 +1,137 @@
+.explorerContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+}
+
+/* --- SECCIÓN DEL BUSCADOR --- */
+.searchSection {
+    position: relative;
+    width: 100%;
+}
+
+.searchInput {
+    width: 100%;
+    padding: 14px 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    color: #f8fafc;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    outline: none;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.headerTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px; /* Espacio antes del buscador */
+    padding: 0 4px;
+}
+
+.headerTop h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+.btnCrear {
+    background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.25);
+}
+
+.btnCrear:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
+    filter: brightness(1.1);
+}
+
+.btnCrear:active {
+    transform: translateY(0);
+}
+
+/* Ajuste para que el buscador respire debajo del header */
+.searchSection {
+    margin-bottom: 10px;
+}
+.searchInput:focus {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: #a855f7; /* Morado para el foco */
+    box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15);
+}
+
+.searchInput::placeholder {
+    color: #64748b;
+}
+
+/* --- SECCIÓN DE LA LISTA --- */
+.listSection {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.listHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4px;
+}
+
+.listHeader h4 {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.countBadge {
+    background: rgba(168, 85, 247, 0.1);
+    color: #a855f7;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border: 1px solid rgba(168, 85, 247, 0.2);
+}
+
+/* --- GRID DE MATERIAS --- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* Animación simple para cuando aparecen las materias */
+.grid > div {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsividad para pantallas pequeñas */
+@media (max-width: 640px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}

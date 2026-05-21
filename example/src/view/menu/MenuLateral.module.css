@@ -1,0 +1,160 @@
+.sidebar {
+  width: 280px;
+  height: 100vh;
+  background-color: #0b0c10;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s ease;
+  color: #e2e8f0;
+}
+
+/* Ocultar sidebar en móviles */
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+}
+
+.topBar {
+  display: none; 
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(60px + env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top);
+  background-color: #0b0c10;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-left: 20px;
+  padding-right: 20px;
+  align-items: center;
+  justify-content: center; /* Centrar logo en móvil */
+  z-index: 900;
+}
+
+@media (max-width: 768px) {
+  .topBar {
+    display: flex;
+  }
+}
+
+/* Bottom Navigation Bar for Mobile */
+.bottomNav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background-color: #0b0c10;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  padding: 0 10px;
+  justify-content: space-around;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .bottomNav {
+    display: flex;
+  }
+}
+
+.menuNav {
+  flex: 1;
+  padding: 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+@media (max-width: 768px) {
+  .menuNav {
+    flex-direction: row;
+    padding: 0;
+    width: 100%;
+    justify-content: space-around;
+  }
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  margin: 0 12px;
+  border-radius: 12px;
+  color: #94a3b8;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+@media (max-width: 768px) {
+  .menuItem {
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    margin: 0;
+    flex: 1;
+    border-radius: 8px;
+    font-size: 0.65rem;
+  }
+}
+
+.menuItem:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+}
+
+.activo {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%);
+  color: #a855f7 !important;
+  border: 1px solid rgba(168, 85, 247, 0.2);
+}
+
+.iconoContenedor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0; 
+}
+
+.textoItem {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.logoTopBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.miniLogo {
+  background: #a855f7;
+  color: white;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.purpura {
+  color: #a855f7;
+}

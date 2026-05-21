@@ -1,0 +1,10 @@
+pub mod clase_service;
+pub mod estudiante_service;
+pub mod horario_service;
+pub mod materia_service;
+pub mod matricula_service;
+pub mod nota_service;
+pub mod asistencia_service;
+pub mod periodo_service;
+pub mod usuario_service;
+pub mod vista_service;

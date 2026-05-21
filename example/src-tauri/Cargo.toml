@@ -1,0 +1,44 @@
+[package]
+name = "example"
+version = "0.1.0"
+description = "A Tauri App"
+authors = ["you"]
+edition = "2021"
+default-run = "example"
+
+[lib]
+name = "example_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["test"] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4.43", features = ["serde"] }
+uuid = {version = "1.21.0", features = ["v4", "serde"] }
+sqlx = { version = "0.8.6", features = [ "runtime-tokio", "sqlite", "macros", "chrono", "migrate", "uuid" ] }
+tokio = { version = "1.49.0", features = [ "full" ] }
+tracing = "0.1.44"
+tracing-subscriber = "0.3.22"
+thiserror = "2.0.18"
+tauri-plugin-sql = {version = "2.3.2", features = ["sqlite"] }
+libp2p = { version = "0.54", features = ["tokio", "tcp", "quic", "dns", "noise", "yamux", "websocket", "gossipsub", "mdns", "kad", "identify", "relay", "dcutr", "autonat", "macros", "serde"] }
+void = "1.0"
+futures = "0.3"
+bytes = "1"
+hex = "0.4"
+base64 = "0.21"
+ed25519-dalek = "2"
+rand = "0.8"
+webpki-roots = "0.25"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "z"
+strip = true

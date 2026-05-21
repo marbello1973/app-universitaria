@@ -1,0 +1,21 @@
+{
+  "$schema": "../gen/schemas/capabilities.json",
+  "identifier": "main-capability",
+  "description": "Capability for the main window",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "opener:default",
+    "sql:default",
+    "core:event:allow-listen",
+    "core:event:allow-emit"
+  ],
+  "commands": [
+    "send_p2p_message_command",
+    "subscribe_p2p_topic_command",
+    "dial_manual_command",
+    "get_p2p_identity_command",
+    "get_p2p_listen_addrs_command",
+    "bootstrap_network_command"
+  ]
+}

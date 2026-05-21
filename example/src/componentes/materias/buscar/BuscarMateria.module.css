@@ -1,0 +1,238 @@
+.container {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.busquedaContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+/* --- Input y Sugerencias --- */
+.inputWrapper {
+    position: relative;
+    width: 100%;
+}
+
+.input {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 14px 16px;
+    border-radius: 12px;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+.input:focus {
+    border-color: #a855f7;
+    background: rgba(15, 23, 42, 0.8);
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.1);
+}
+
+.sugerenciasDropdown {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    right: 0;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    z-index: 50;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.sugerenciaItem {
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.sugerenciaItem:hover {
+    background: rgba(168, 85, 247, 0.2);
+}
+
+.sugerenciaTexto {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sugerenciaNombre { 
+    color: #f8fafc; 
+    font-size: 0.95rem; 
+    font-weight: 500;
+}
+
+.sugerenciaMeta {
+    color: #94a3b8;
+    font-size: 0.75rem;
+}
+
+.sugerenciaCodigo { 
+    color: #a855f7; 
+    font-size: 0.8rem; 
+    font-family: 'JetBrains Mono', monospace; 
+    font-weight: bold;
+}
+
+/* --- Botones --- */
+.btnBuscar {
+    width: 100%;
+    background: linear-gradient(90deg, #8b5cf6, #6366f1);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btnBuscar:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.btnBuscar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btnLimpiar {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #94a3b8;
+    padding: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-end; /* Para que no ocupe todo el ancho si está solo */
+}
+
+.btnLimpiar:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border-color: rgba(239, 68, 68, 0.2);
+}
+
+.iconoLupaSmall { width: 18px; height: 18px; }
+
+/* --- Resultados --- */
+.resultados {
+    margin-top: 30px;
+}
+
+.tituloResultados {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.listaMaterias {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* --- Card de Materia --- */
+.materiaCard {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.materiaCard:hover {
+    background: rgba(168, 85, 247, 0.08);
+    border-color: rgba(168, 85, 247, 0.3);
+    transform: translateX(5px);
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.codigo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: #a855f7;
+    font-weight: bold;
+}
+
+.nombre {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #f8fafc;
+    font-weight: 600;
+}
+
+.especialidad {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.creditos {
+    background: rgba(99, 102, 241, 0.15);
+    color: #818cf8;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    border: 1px solid rgba(129, 140, 248, 0.2);
+}
+
+/* --- Estados --- */
+.error {
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.1);
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    margin-top: 10px;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 600px) {
+    .listaMaterias {
+        grid-template-columns: 1fr;
+    }
+}

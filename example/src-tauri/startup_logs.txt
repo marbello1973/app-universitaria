@@ -1,0 +1,54 @@
+warning: function `eliminar_notas_por_matricula_repository` is never used
+   --> src/repository/nota_repository.rs:142:14
+    |
+142 | pub async fn eliminar_notas_por_matricula_repository(
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `Creditos` is never constructed
+ --> src/validation/creditos.rs:3:12
+  |
+3 | pub struct Creditos(i32);
+  |            ^^^^^^^^
+
+warning: associated items `new` and `value` are never used
+  --> src/validation/creditos.rs:6:12
+   |
+ 5 | impl Creditos {
+   | ------------- associated items in this implementation
+ 6 |     pub fn new(value: i32) -> Result<Self, DbError> {
+   |            ^^^
+...
+15 |     pub fn value(&self) -> i32 {
+   |            ^^^^^
+
+warning: field `value` is never read
+ --> src/validation/name.rs:5:9
+  |
+4 | pub struct Name {
+  |            ---- field in this struct
+5 |     pub value: String,
+  |         ^^^^^
+  |
+  = note: `Name` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: method `value` is never used
+  --> src/validation/name.rs:24:12
+   |
+ 8 | impl Name {
+   | --------- method in this implementation
+...
+24 |     pub fn value(&self) -> &str {
+   |            ^^^^^
+
+warning: `example` (lib) generated 5 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.73s
+     Running `target/debug/example`
+database_url: SqliteConnectOptions { filename: "/home/dmarbello/.local/share/com.dmarbello.example/app.db", in_memory: false, read_only: false, create_if_missing: true, shared_cache: false, statement_cache_capacity: 100, busy_timeout: 5s, log_settings: LogSettings { statements_level: Debug, slow_statements_level: Warn, slow_statements_duration: 1s }, immutable: false, vfs: None, pragmas: {"key": None, "cipher_plaintext_header_size": None, "cipher_salt": None, "kdf_iter": None, "cipher_kdf_algorithm": None, "cipher_use_hmac": None, "cipher_compatibility": None, "cipher_page_size": None, "cipher_hmac_algorithm": None, "page_size": None, "locking_mode": None, "auto_vacuum": None, "journal_mode": Some("WAL"), "foreign_keys": Some("ON"), "synchronous": None, "analysis_limit": None}, extensions: {}, command_channel_size: 50, row_channel_size: 50, collations: [], serialized: false, thread_name: Function, optimize_on_close: Disabled }, db_path: "sqlite:///home/dmarbello/.local/share/com.dmarbello.example/app.db"
+[2m2026-03-06T01:12:16.156234Z[0m [32m INFO[0m [2mexample_lib[0m[2m:[0m [2msrc/lib.rs[0m[2m:[0m[2m88:[0m Base de datos inicializada correctamente
+[2m2026-03-06T01:12:16.168815Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [2m/home/dmarbello/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libp2p-swarm-0.44.2/src/lib.rs[0m[2m:[0m[2m367:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWEjz5deB9DaBRdyM3LK92cqdGVemtwx5bRhZHgEEGoDya
+
+thread 'tokio-runtime-worker' (218885) panicked at src/p2p/mod.rs:151:71:
+called `Result::unwrap()` on an `Err` value: ParsingError(InvalidBaseString)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

@@ -1,0 +1,10 @@
+pub mod clase_repository;
+pub mod estudiante_repository;
+pub mod horario_repository;
+pub mod materia_repository;
+pub mod matricula_repository;
+pub mod nota_repository;
+pub mod asistencia_repository;
+pub mod periodo_repository;
+pub mod usuario_repository;
+pub mod vista_repository;

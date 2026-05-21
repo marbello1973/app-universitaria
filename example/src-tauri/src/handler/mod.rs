@@ -1,0 +1,11 @@
+pub mod chat_handler;
+pub mod clase_handler;
+pub mod estudiante_handler;
+pub mod horario_handler;
+pub mod materia_handler;
+pub mod matricula_handler;
+pub mod nota_handler;
+pub mod asistencia_handler;
+pub mod periodo_handler;
+pub mod usuario_handler;
+pub mod vista_handler;
